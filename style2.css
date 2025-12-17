@@ -3,7 +3,7 @@
     --text-dark:#333;
     --text-light:#f0efef;
     --white:#fff;
-    --max-width:1200px; 
+    --max-width:75rem; 
     --extra-light: #f7f7f7;
 }
 
@@ -14,7 +14,7 @@
 }
 html,body{
     scroll-behavior: smooth;
-    font-family:"Playfair_Displayr";
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     color: var(--text-dark);
     background: var(--white);
 }
@@ -31,36 +31,42 @@ html,body{
     font-weight: 700;
     color: var(--text-dark);
     text-align: center;
+    animation: wave 2s infinite;
 }
-
+@keyframes wave {
+0%,40%,100%{
+    transform: translateY(0);
+}
+20%{
+    transform: translateY(-1.875rem);
+}
+}
 .btn{
     padding: .75rem 1.5rem;
     outline: none;
     border: none;
-    border-radius: 10%;
     font-size: 1rem;
     color: var(--white);
     background-color: var(--primary-color);
-    border-radius: 5px;
+    border-radius: 20%;
     transition: 0.3s;
     cursor: pointer;
     position: relative;
     overflow: hidden;
     z-index: 1;
 }
-.btn::before{
-    content: "";
+/*.btn::before{
     position: absolute;
     top: 0;
     left: 0;
     width: 0; 
     height: 100%;
-    background-color: #a8692a;
+    background-color: #eeb67e;
     transition: width 0.3s ease-in-out;
     z-index: -1; 
-}
+}*/
 .btn:hover::before{
-    width: 9em;
+    width: 9rem;
 }
 .btn:hover{
     background-color: var(--primary-color);
@@ -88,15 +94,16 @@ header{
 }
 nav{
     position: sticky;
-   /* isolation: isolate;*/
+    top: 0;
     background-color: var(--primary-color);
     width: 100%;
-    z-index: 9;
-    top: 0;
-    padding: 0.;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+     padding: 1.5rem 3rem;
 }
 .nav-header{
-    padding: 1rem;
+    padding: 0.3rem 0.5rem;
     width: 100%;
     display: flex;
     align-items: center;
@@ -105,10 +112,10 @@ nav{
 }
 .hotel-logo{
     display: inline-block;
-    width: 50px;
+    width: 3.125rem;
     height: auto;
-    border-radius: 50%;
-    margin-inline-end: 10px;
+    border-radius:50%;
+    margin-inline-end: 0.625rem;
     vertical-align: middle;
 }
 .nav-logo a{
@@ -117,33 +124,24 @@ nav{
     font-weight: 600;
     color: var(--text-dark);
 }
-.nav-menu-btn{
-    font-size: 1.5rem;
-    color: var(--white);
-    cursor: pointer;
-}
+
 .nav-links{
-    position: absolute;
+    position: sticky;
      left: 50%;
-     transform: translate(-50%);
      top: 50%;
-     transform: translate(-50%,-50%);
      display: flex;
-     gap: 2rem;
+     gap: 1rem;
 }
-.nav-links.open{
-    transform: translateY(0);
-}
+
 .nav-links a{
     font-weight: 600;
-    color: var(--text-dark);    
+    color: var(--text-dark);     
     text-shadow: none;
     white-space: nowrap;
 }
 .nav-links a:hover{
     color: var(--primary-color);
 }
-
 
 .header-container{
     display: grid;
@@ -167,19 +165,16 @@ nav{
     gap: 1rem;
     margin-top: 3rem;
 }
-
 .header-btns{
     display: flex;
     margin-top: 1.5rem;
     top: 16%;
     gap: 1rem;
-    
+  
 }
-
-
 .header-btns .btn{
     padding: 0.75rem 1.5rem;
-    border: 2px solid var(--white);
+    border: 0.125rem solid var(--white);
     text-decoration: none;
 }
 .header-btns .btn:nth-child(1){
@@ -204,16 +199,16 @@ nav{
     margin-top: 2rem;
     display: grid;
     gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(16.25rem, 1fr));
 }
 .hotel-image{
     margin-bottom: .5rem;
     position: relative;
     isolation: isolate;
-    height: 250px;
+    height: 15.625rem;
     overflow: hidden;
     border-radius: 0.75rem;
-    box-shadow: 0 0 20px rgba(0,0,0, 0.1);
+    box-shadow: 0 0 1.25rem rgba(0,0,0, 0.1);
 }
 .hotel-image img {
     transition: 0.3s ease;
@@ -228,7 +223,7 @@ nav{
     gap: .25rem;
     background-color: var(--white);
     border-radius: 1rem;
-    box-shadow: 0 0 20px rgba(0,0,0, 0.2);
+    box-shadow: 0 0 1.25rem rgba(0,0,0, 0.2);
     z-index: 2;
 }
 .hotel-rating span{
@@ -292,22 +287,22 @@ position: absolute;
     background-color: var(--white);
     padding: 1.5rem;
     border-radius: 1rem;
-    box-shadow: 0 5px 15px rgba(0,0,0, 0.1);
+    box-shadow: 0 10rem 10.0625rem rgba(0,0,0, 0.1);
     text-align: center;
     overflow: hidden;
-    border: 2px solid transparent;
+    border: 0.125rem solid transparent;
     cursor: pointer;
     transition:  0.35s ease;
 }
 .steps-card:hover{
-     transform: translateY(-10px) scale(1.03);
+     transform: translateY( -0.625rem) scale(1.03);
     border-color: var(--primary-color);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    box-shadow: 0 0.75rem 1.875rem rgba(0,0,0,0.2);
 }
 .steps-card img{
     width: 100%;
     height:80%;
-    min-height: 120px;
+    min-height: 7.5rem;
     object-fit: cover;
     margin-inline: auto;
     margin-bottom: 1rem;
@@ -343,25 +338,25 @@ position: absolute;
     align-items: center;
     animation: scroll-left 45s linear infinite;
 }
-.inspiration-card{
-    padding: 1rem;
-    text-align: center;
-    flex-shrink: 0;
-}
-.inspiration-card img{
-    margin-bottom: 1rem;
-    width: 200px;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 100%;
-    border: .375rem solid var(--white);
-    box-shadow: 0 0 20px rgba(0,0,0, 0.1);
-}
 @keyframes scroll-left{
     to{
         transform: translateX(calc(-50%));
     }
 }
+.inspiration-card{
+    padding: 1rem;
+    text-align: center;
+}
+.inspiration-card img{
+    margin-bottom: 1rem;
+    width: 12.5rem;
+    height:12.5rem;
+    object-fit: cover;
+    border-radius: 100%;
+    border: .375rem solid var(--white);
+    box-shadow: 0 0 1.25rem rgba(0,0,0, 0.1);
+}
+
 .inspiration-card h4{
     font-size: 1.2rem;
     font-weight: 700;
@@ -391,18 +386,18 @@ position: absolute;
     margin-top: 4rem;
     display: grid;
     gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(13.75rem, 1fr));
 }
 .restaurant-card{
     background-color: var(--white);
     border-radius: .75rem;
     overflow: hidden;
-    box-shadow: 0 0 20px rgba(0,0,0, 0.1);
+    box-shadow: 0 0 1.25rem rgba(0,0,0, 0.1);
      position: relative;
 }
 .restaurant-card img{
 width: 100%;
-    height: 200px;
+    height: 12.5rem;
     object-fit: cover;
     display: block;
 }
@@ -418,13 +413,13 @@ width: 100%;
 }
 .restaurant-card:hover{
     transform: scale(1.12)translateY(-5px);
-    box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+    box-shadow: 0 10.0625rem 10.2rem rgba(0,0,0,0.6);
     z-index: 10;
 }
 .restaurant-card:hover p{
     text-align: center;
     transform: scale(1.1);
-    letter-spacing: 3px;
+    letter-spacing: 0.1875rem;
 }
 .restaurant-card:hover h4{
     text-align: center;
@@ -450,52 +445,30 @@ width: 100%;
     gap: 0.5rem;
 }
 .restaurant-card-content h5 span{
-padding: 3px 6px;
+padding:0.1875rem 0.375rem;
     background-color: var(--primary-color);
     border-radius: 0.25rem;
     color: var(--white);
     }
-
-
-
-
 .discount{
     position: relative;
     isolation: isolate;
-}
-.discount::after{
-    position: absolute;
-    content: "";
-    bottom: 0;
-    left: 0;
-    height: 50%;
-    width: 100%;
-    background-color: var(--extra-light);
-    z-index: -1;
 }
 .discount-container{
     padding: 5rem 1rem;
     display: grid;
     gap: 2rem;
-    background-image:
-        linear-gradient(
-            to right,
-            rgba(196,156,116,.9),
-            rgba(196,156,116,.9)
-        ),
-        url(h6.jpg);
-    background-position: center center;
-    background-size: cover;
-    background-repeat: no-repeat;
+    background-color: rgba(196,156,116,.9);
     border-radius: 1rem;
-    box-shadow: 0 0 20px rgba(0,0,0, 0.2);
+    box-shadow: 0 0 1.25rem rgba(0,0,0, 0.2);
 }
 .discount-content .section-header{
     margin-bottom: 1rem;
     color: var(--text-dark);
-    text-shadow: 1px 1px 2px rgba(0,0,0, 0.5);
+    text-shadow:0.0625rem 0.0625rem 0.125rem rgba(0,0,0, 0.5);/*0.0625rem=1px*/
 }
 .discount-content .section-description{
+    text-align: center;
     color: var(--white);
 }
 .discount-btns{
@@ -505,8 +478,8 @@ padding: 3px 6px;
     gap: 1rem;
 }
 .discount-btns .btn{
-    padding: calc(.75rem - 4px) calc(1.5rem - 4px);
-    border: 2px solid var(--white);
+    padding: calc(.75rem - 0.25rem) calc(1.5rem - 0.25rem);
+    border:0.125rem solid var(--white);
 }
 .discount-btns .btn:nth-child(1){
     background-color: transparent;
@@ -532,13 +505,13 @@ background-color: var(--text-light);
     grid-template-columns: 1fr;
     align-items: flex-start;
 }
-.contact-info , .contact-form{
+.contact-info {
     background-color: var(--white);
     padding: 2rem;
     border-radius: 0.75rem;
-    box-shadow: 0 5px 15px rgba(0,0,0, 0.05);
+    box-shadow: 0 10rem 10.0625rem rgba(0,0,0, 0.05);
 }
-.contact-info h4 , .contact-form h4{
+.contact-info h4 {
     margin-bottom: 1.5rem;
     font-size: 1.5rem;
     font-weight: 700;
@@ -557,35 +530,12 @@ background-color: var(--text-light);
     font-size: 1.5rem;
     color: var(--primary-color);
 }
-.contact-form{
-    display: grid;
-    gap: 1rem;
-}
-.contact-form input,
-.contact-form textarea {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid #ccc;
-    border-radius: 0.5rem;
-    font-size: 1rem;
-    outline: none;
-    transition: border-color 0.3s;
-}
-.contact-form input:focus,
-.contact-form textarea:focus {
-    border-color: var(--primary-color);
-}
-.contact-form .btn {
-    width: fit-content;
-    justify-self: center;
-}
-
 footer{
     background-color: var(--primary-color);
 }
 .footer-container{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
     gap: 4rem 2rem;
     max-width: var(--max-width);
     margin: 0 auto;
@@ -600,7 +550,7 @@ footer{
 .footer-links{
     display: grid;
     gap: 1rem;
-    
+  
 }
 .footer-links a{
     font-size: 1rem;
@@ -618,34 +568,40 @@ footer{
     text-align: center;
 }
 .login-container{
-  max-width:750px;
-  margin: 50px auto;
-  background:var(--extra-light);
-  padding: 30px 25px;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+ max-width:65rem;
+ margin:2rem auto;
+ background:var(--extra-light);
+ padding: 3rem 3rem;
+ border-radius: 1rem;
+ box-shadow: 0 1.875rem 3.75rem rgba(0,0,0,0.15);
+ min-height: 25rem;
+ display: flex;
+ flex-direction: column;
 }
 h4{
+  font-size:2.25rem;
   text-align: center;
   color:var(--text-dark);
+  margin-bottom: 1.5rem;
 }
 form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 15px;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-grow: 1;
 }
 input {
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 16px;
+  padding: 1.25rem 1.5rem;
+  border: 0.125rem solid #ddd;
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
 }
 button {
-  padding: 10px;
-  font-size: 16px;
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
   font-weight: bold;
-  border-radius: 8px;
+  border-radius: 0.75rem;
   border: none;
   cursor: pointer;
   transition: transform 0.3s ease;
@@ -668,7 +624,8 @@ button:hover{
   background-color: #c49c74;
 }
 #search {
-  margin-bottom: 15px;
+  margin-bottom: 1.25rem;
+  padding: 1.25rem 1.5rem;
 }
 
 ul {
@@ -677,9 +634,9 @@ ul {
 }
 li {
   background:var(--primary-color);
-  margin-bottom: 10px;
-  padding: 12px;
-  border-radius: 8px;
+  margin-bottom: 0.625rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -689,11 +646,11 @@ li span {
 }
 
 .actions button {
-  margin-left: 8px;
-  padding: 6px 10px;
-  font-size: 14px;
+  margin-left: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  font-size: 0.875rem;
   border: none;
-  border-radius: 6px;
+  border-radius: 0.375rem;
   cursor: pointer;
 }
 
@@ -706,51 +663,173 @@ li span {
   background-color: var(--primary-color);
   color:var(--extra-light);
 }
+/* Enhanced Media Queries for Better Responsiveness on Phones and Smaller Devices */
 
-@media (min-width: 540px){
-    .header-container{
+/* For very small phones (up to 480px) */
+@media (max-width: 480px) {
+    .section-container {
+        padding: 3rem 0.5rem; /* Reduce padding for smaller screens */
+    }
+    .section-header {
+        font-size: 2rem; /* Smaller header font */
+    }
+    header {
+        min-height: 100vh; /* Adjust header height */
+        padding-top: 0.5rem;
+    }
+    nav {
+        padding: 1rem 1rem; /* Reduce nav padding */
+    }
+    .nav-logo a {
+        font-size: 1.25rem; /* Smaller logo text */
+    }
+    .hotel-logo {
+        width: 2.5rem; /* Smaller logo size */
+    }
+    .nav-links {
+        gap: 0.5rem; /* Closer links */
+    }
+    .header-container h1 {
+        font-size: 3rem; /* Smaller title */
+        margin-bottom: 0.5rem;
+    }
+    .header-btns {
+        flex-direction: column; /* Stack buttons vertically */
+        gap: 0.5rem;
+    }
+    .hotel-grid,
+    .steps-grid,
+    .restaurant-grid {
+        grid-template-columns: 1fr; /* Single column for all grids */
+        gap: 0.5rem;
+    }
+    .hotel-image {
+        height: 12.5rem; /* Shorter images */
+    }
+    .steps-card {
+        padding: 1rem; /* Less padding */
+    }
+    .steps-card img {
+        min-height: 5rem; /* Smaller images */
+    }
+    .inspiration-card img {
+        width: 10rem; /* Smaller circular images */
+        height: 10rem;
+    }
+    .restaurant-card img {
+        height: 10rem; /* Shorter restaurant images */
+    }
+    .discount-container {
+        padding: 3rem 0.5rem; /* Reduce padding */
+    }
+    .contact-grid {
+        gap: 1rem; /* Closer contact sections */
+    }
+    .login-container {
+        padding: 2rem 1rem; /* Reduce login padding */
+        margin: 1rem auto;
+    }
+    h4 {
+        font-size: 1.75rem; /* Smaller form header */
+    }
+    input {
+        padding: 1rem 1.25rem; /* Adjust input padding */
+        font-size: 1rem;
+    }
+    button {
+        padding: 0.75rem 1.5rem; /* Smaller buttons */
+        font-size: 1rem;
+    }
+    .footer-container {
+        padding: 1rem 0.5rem; /* Reduce footer padding */
+        gap: 2rem 1rem;
+    }
+}
+
+/* For small phones and larger phones (481px to 539px) */
+@media (min-width: 481px) and (max-width: 539px) {
+    .section-header {
+        font-size: 2.25rem;
+    }
+    .header-container h1 {
+        font-size: 4rem;
+    }
+    .hotel-grid,
+    .steps-grid,
+    .restaurant-grid {
+        grid-template-columns: 1fr; /* Still single column, but with slight adjustments */
+    }
+    .steps-card img {
+        min-height: 6rem;
+    }
+    .inspiration-card img {
+        width: 11rem;
+        height: 11rem;
+    }
+}
+
+/* Existing media query for tablets and up (540px+) - kept as is, but can be adjusted if needed */
+@media (min-width: 540px) {
+    .header-container {
         grid-template-columns: 1fr 1fr;
         padding-top: 8rem;
         align-items: center;
         justify-items: start;
     }
-    .header-container .section-header{
+    .header-container .section-header {
         text-align: left;
     }
-    .hotel-grid{
+    .hotel-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-    .steps-grid{
+    .steps-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-    .restaurant-grid{
+    .restaurant-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media (min-width: 786px){
-    nav{
+/* For larger tablets and small desktops (768px to 785px) - add intermediate breakpoint */
+@media (min-width: 768px) and (max-width: 785px) {
+    .header-container {
+        grid-template-columns: 3fr 2fr; /* Slight adjustment */
+    }
+    .hotel-grid {
+        grid-template-columns: repeat(2, 1fr); /* Keep 2 columns */
+    }
+    .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .restaurant-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 columns for restaurants */
+    }
+}
+
+/* Existing media query for desktops (786px+) - kept as is */
+@media (min-width: 786px) {
+    nav {
         padding: 0.5rem 0;
         position: sticky;
         background-color: var(--primary-color);
     }
-    .nav-header{
+    .nav-header {
         background-color: var(--primary-color);
         justify-content: flex-start;
-        padding-left:0.5rem ;
+        padding-left: 0.5rem;
         max-width: var(--max-width);
         top: 0;
         margin: 0 auto;
     }
-    .nav-logo a{
+    .nav-logo a {
         text-decoration: none;
         font-size: 1.75rem;
         color: var(--text-dark);
     }
-    a{
+    a {
         text-decoration: none;
     }
-    .nav-links{
+    .nav-links {
         width: fit-content;
         padding: 0;
         flex-direction: row;
@@ -758,52 +837,53 @@ li span {
         transform: none !important;
         gap: 2rem;
     }
-    #nav-links li{
+    #nav-links li {
         list-style: none;
     }
-    .nav-links a{
+    .nav-links a {
         text-decoration: none;
         color: var(--text-dark);
     }
-    .nav-links a:hover{
+    .nav-links a:hover {
         color: var(--extra-light);
     }
-     
-    header{
+    header {
         padding-top: 0;
     }
-    .header-container{
-        grid-template-columns: 4fr 2fr; 
+    .header-container {
+        grid-template-columns: 4fr 2fr;
         padding-top: 5rem;
     }
-    .header-container h1{
+    .header-container h1 {
         text-align: left;
         font-size: 6rem;
         line-height: 6.5rem;
         margin-top: 5rem;
     }
-    .header-content{
+    .header-content {
         height: 100%;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         align-items: flex-start;
     }
-    
-    .header-btns{
+    .header-btns {
         justify-content: flex-start;
     }
-    .hotel-grid{
+    .hotel-grid {
         grid-template-columns: repeat(3, 1fr);
     }
-    .steps-grid{
+    .steps-grid {
         grid-template-columns: repeat(3, 1fr);
     }
-    .restaurant-grid{
+    .restaurant-grid {
         grid-template-columns: repeat(4, 1fr);
     }
-    .contact-grid{
+    .contact-grid {
         grid-template-columns: 1fr 2fr;
     }
 }
+
+
+
 
